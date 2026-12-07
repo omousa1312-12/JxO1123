@@ -1,0 +1,10 @@
+<!doctype html><meta name="robots" content="noindex"><body><pre id="o"></pre><div id="h"></div>
+<script>
+const ids="Fq5kCJXZ5Ng 3iQJtPi3d4A Q5_Ss0Dm9vg zVZu7r3CCQ0 DU_yUUMLilA 3wmZBS7pS10 per3H1R0Z9M aAsiFEynj64 OC8IGZGyRUk cO8VdIy6WBk WoWUbOfXyfo lAWRT2P4qWc".split(' ');
+const o=document.getElementById('o');const log=t=>o.textContent+=t+"\n";
+window.onYouTubeIframeAPIReady=()=>ids.forEach(id=>{const d=document.createElement('div');d.id='p'+id;document.getElementById('h').appendChild(d);
+ new YT.Player(d.id,{videoId:id,width:160,height:90,playerVars:{mute:1,playsinline:1},events:{
+  onReady:e=>{e.target.mute();e.target.playVideo()},
+  onStateChange:e=>{if(e.data===1){log('OK '+id);e.target.stopVideo()}},
+  onError:e=>log('ERR'+e.data+' '+id)}})});
+</script><script src="https://www.youtube.com/iframe_api"></script>
