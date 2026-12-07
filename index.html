@@ -773,8 +773,9 @@ $('notes').innerHTML=['♪','♫','♥','♪','♬','♥'].map((n,i)=>`<i style=
 
 /* counter */
 const start=new Date('2024-11-23T00:00:00+02:00').getTime();
+const STOP=new Date('2026-12-04T22:20:00+02:00').getTime();const now=()=>Math.min(Date.now(),STOP);
 const pad=n=>String(n).padStart(2,'0');
-const tick=()=>{let s=Math.max(0,Math.floor((Date.now()-start)/1000));const d=Math.floor(s/86400);s%=86400;$('cd').textContent=d.toLocaleString();$('ch').textContent=pad(Math.floor(s/3600));$('cm').textContent=pad(Math.floor(s%3600/60));$('cs').textContent=pad(s%60)};
+const tick=()=>{let s=Math.max(0,Math.floor((now()-start)/1000));const d=Math.floor(s/86400);s%=86400;$('cd').textContent=d.toLocaleString();$('ch').textContent=pad(Math.floor(s/3600));$('cm').textContent=pad(Math.floor(s%3600/60));$('cs').textContent=pad(s%60)};
 tick();setInterval(tick,1000);
 
 /* ambient: floating hearts, sparkles, balloon bears */
@@ -841,13 +842,18 @@ const vids=[...document.querySelectorAll('#vstrip video')];
 const vIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else{v.pause();v.muted=true}}),{threshold:.6});vids.forEach(v=>vIO.observe(v));
 $('vstrip').addEventListener('click',e=>{const v=e.target.closest('video');if(!v)return;vids.forEach(o=>{if(o!==v)o.muted=true});v.muted=!v.muted;if(!v.muted&&playing()){yt.pauseVideo();wantPlay=false}v.play().catch(()=>{})});
 
+/* private visit counter (numbers only) */
+const NS='https://abacus.jasoncameron.dev/hit/jxo1123-x7k2/';
+let mine=false;try{mine=localStorage.getItem('jxo-me')==='1'}catch(e){}
+const hit=k=>{if(mine)return;try{fetch(NS+k,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}};
+{const d=new Date(Date.now()+2*3600e3).toISOString().slice(0,10).replace(/-/g,'');hit('opens');hit('d'+d)}
 /* intro */
 let openOK=false;const openReady=()=>{if(openOK)return;openOK=true;intro.classList.remove('wait');$('tapme').innerHTML='tap the seal to open your letter ♡'};
 openReady();
 const ybox=$('ytbox'),yph=$('ytph');
 const place=()=>{if(ybox.classList.contains('intro'))return;const r=yph.getBoundingClientRect();ybox.style.top=(r.top+scrollY)+'px';ybox.style.left=(r.left+scrollX)+'px';ybox.style.width=r.width+'px';ybox.style.height=r.height+'px'};
 addEventListener('resize',place);addEventListener('load',place);setInterval(place,1000);
-const open=fromPlayer=>{if(intro.classList.contains('open'))return;setTimeout(startAmb,1400);sfx.unlock();sfx.chime();intro.classList.add('open','gone');$('mute').classList.add('on');ybox.classList.add('hide');setTimeout(()=>{ybox.classList.remove('intro');place();ybox.classList.remove('hide')},1400);
+const open=fromPlayer=>{if(intro.classList.contains('open'))return;hit('letter');setTimeout(startAmb,1400);sfx.unlock();sfx.chime();intro.classList.add('open','gone');$('mute').classList.add('on');ybox.classList.add('hide');setTimeout(()=>{ybox.classList.remove('intro');place();ybox.classList.remove('hide')},1400);
 if(fromPlayer){cur=4;alt=alt||0;wantPlay=true;setUI();dock.classList.add('on');dock.classList.add('playing');$('dkpp').innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'}else play(4);setTimeout(()=>{rain(18);sfx.twinkle()},500)};
 intro.addEventListener('click',()=>open());
 intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});
@@ -879,7 +885,7 @@ const sIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){paint();sIO.dis
 /* night sky */
 {const n=$('night');for(let i=0;i<70;i++){const st=document.createElement('span');st.className='star';st.style.left=Math.random()*100+'%';st.style.top=Math.random()*100+'%';const z=1+Math.random()*2.5;st.style.width=st.style.height=z+'px';st.style.animationDelay=-Math.random()*3+'s';n.appendChild(st)}
 setInterval(()=>{const r=n.getBoundingClientRect();if(reduce||r.bottom<0||r.top>innerHeight)return;const sh=document.createElement('span');sh.className='shoot';sh.style.left=(40+Math.random()*55)+'%';sh.style.top=(5+Math.random()*40)+'%';n.appendChild(sh);setTimeout(()=>sh.remove(),1300)},2600);
-const days=()=>Math.max(0,Math.floor((Date.now()-start)/86400000));let counted=false;
+const days=()=>Math.max(0,Math.floor((now()-start)/86400000));let counted=false;
 new IntersectionObserver(es=>{if(!es[0].isIntersecting||counted)return;counted=true;sfx.rise(1.6);const D=days(),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600);$('nd').textContent=Math.round(D*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f);else sfx.chime()};requestAnimationFrame(f)},{threshold:.4}).observe(n)}
 {const pop=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');sfx.twinkle();pop.unobserve(e.target)}}),{threshold:.5});pop.observe($('bouq'));pop.observe($('fam'));
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;sfx.pop();const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top,10)})}

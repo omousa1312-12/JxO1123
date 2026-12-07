@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Stats</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;margin:0}
+body{font:17px/1.5 system-ui,-apple-system,sans-serif;background:#fdeef1;color:#3b1420;padding:28px 18px;max-width:460px;margin:auto}
+h1{font-size:24px;margin-bottom:4px}.sub{color:#7a4a56;font-size:14px;margin-bottom:22px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.big div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 6px 16px rgba(125,20,48,.08)}
+.big b{display:block;font-size:38px;color:#7d1430;line-height:1.1}.big small{color:#7a4a56}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(125,20,48,.08)}
+td{padding:10px 14px;border-bottom:1px solid #f4e1e5}td:last-child{text-align:right;font-weight:600;color:#7d1430}
+tr:last-child td{border-bottom:0}.z td:last-child{color:#c9a9b1;font-weight:400}
+.note{font-size:14px;color:#7a4a56;margin-top:18px}button{margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid #c99a52;background:#fff;color:#7d1430;font:inherit;font-size:14px}
+</style></head><body>
+<h1>Who opened it</h1><p class="sub">Numbers only. No names, no locations.</p>
+<div class="big"><div><b id="o">…</b><small>times the site was opened</small></div><div><b id="l">…</b><small>times the envelope was opened</small></div></div>
+<table id="t"><tr><td>Loading…</td><td></td></tr></table>
+<p class="note" id="me"></p><button id="tog"></button>
+<script>
+{
+const G='https://abacus.jasoncameron.dev/get/jxo1123-x7k2/';
+const get=k=>fetch(G+k).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0).catch(()=>'?');
+let mine=false;try{localStorage.setItem('jxo-me','1');mine=true}catch(e){}
+const me=document.getElementById('me'),tog=document.getElementById('tog');
+const show=()=>{let m=false;try{m=localStorage.getItem('jxo-me')==='1'}catch(e){}me.textContent=m?'Your visits from this phone are not counted.':'Your visits from this phone are being counted.';tog.textContent=m?'Count my visits again':'Stop counting my visits'};
+tog.onclick=()=>{try{localStorage.getItem('jxo-me')==='1'?localStorage.removeItem('jxo-me'):localStorage.setItem('jxo-me','1')}catch(e){}show()};show();
+get('opens').then(v=>document.getElementById('o').textContent=v);
+get('letter').then(v=>document.getElementById('l').textContent=v);
+const days=[...Array(14)].map((_,i)=>new Date(Date.now()+2*3600e3-i*86400e3));
+Promise.all(days.map(d=>get('d'+d.toISOString().slice(0,10).replace(/-/g,'')))).then(vs=>{
+  const f=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  document.getElementById('t').innerHTML=days.map((d,i)=>`<tr class="${vs[i]?'':'z'}"><td>${i===0?'Today':i===1?'Yesterday':f.format(d)}</td><td>${vs[i]} ${vs[i]===1?'visit':'visits'}</td></tr>`).join('');
+});
+}
+</script></body></html>
