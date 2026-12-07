@@ -809,7 +809,7 @@ return{unlock:g,toggle:()=>(on=!on),
 
 const intro=$('intro');
 /* youtube player */
-let yt=null,ready=false,cur=0,wantPlay=false,alt=0;
+let yt=null,ready=false,cur=0,wantPlay=false,alt=0,skips=0;
 const vid=()=>songs[cur][3][alt];
 const dock=$('dock');
 const setUI=()=>{const [t,,by,id]=songs[cur];$('dkt').textContent=t;$('dka').textContent=by;document.querySelectorAll('.song').forEach(b=>b.classList.toggle('playing',+b.dataset.i===cur));$('ytlink').href='https://www.youtube.com/watch?v='+id[0];$('ytfail').style.display='none'};
@@ -822,8 +822,8 @@ const checkLater=()=>setTimeout(()=>{if(!wantPlay||!ready)return;if(playing()){i
 const unmute=()=>{if(ready&&yt.isMuted()){yt.unMute();yt.setVolume(100)}};
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{videoId:songs[0][3][0],width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
   onReady:()=>{ready=true;yt.setVolume(100);openReady();if(wantPlay){yt.loadVideoById(vid());yt.playVideo();checkLater()}},
-  onStateChange:e=>{const p=e.data===1;if((p||e.data===3)&&!intro.classList.contains('open'))open(true);dock.classList.toggle('playing',p);$('dkpp').innerHTML=p?'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';if(p&&!yt.isMuted()){dock.classList.remove('ask');$('letsplay').classList.remove('on')}if(e.data===0)play((cur+1)%songs.length)},
-  onError:()=>{if(alt<songs[cur][3].length-1){alt++;if(wantPlay){yt.loadVideoById(vid());yt.playVideo()}else yt.cueVideoById(vid())}else{$('ytfail').style.display='block';$('tapme').textContent='tap the envelope to open ♡'}}}})};
+  onStateChange:e=>{const p=e.data===1;if(p)skips=0;if((p||e.data===3)&&!intro.classList.contains('open'))open(true);dock.classList.toggle('playing',p);$('dkpp').innerHTML=p?'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';if(p&&!yt.isMuted()){dock.classList.remove('ask');$('letsplay').classList.remove('on')}if(e.data===0)play((cur+1)%songs.length)},
+  onError:()=>{if(alt<songs[cur][3].length-1){alt++;if(wantPlay){yt.loadVideoById(vid());yt.playVideo()}else yt.cueVideoById(vid())}else if(skips<songs.length&&wantPlay){skips++;play((cur+1)%songs.length)}else{$('ytfail').style.display='block';$('tapme').textContent='tap the envelope to open ♡'}}}})};
 {const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}
 document.getElementById('songs').addEventListener('click',e=>{const b=e.target.closest('.song');if(b){sfx.pop();play(+b.dataset.i)}});
 $('dkpp').onclick=()=>{sfx.click();if(!ready)return;if(playing()&&yt.isMuted()){unmute();dock.classList.remove('ask');$('letsplay').classList.remove('on');return}if(playing()){wantPlay=false;yt.pauseVideo()}else{wantPlay=true;unmute();yt.playVideo();checkLater()}};
