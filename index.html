@@ -766,7 +766,7 @@ lb.addEventListener('click',e=>{e.stopPropagation();lb.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 /* songs */
-const songs=[["Ana W Enta","أنا وأنت","Amr Diab",["mMLcDLBH8Yg","MKO7XZwQiRA","fHQnszSZoXE"],"the special one","special"],["Agheeb","أغيب","Amr Diab",["PiO-Bflt7js","lRGtrP6rOmk"],"",""],["Qusad Einy","قصاد عيني","Amr Diab",["K6gFu4f-Qes","WA6pO2Z_HKY","Pyw9Ootqlwg","FirJe3W2Lf8"],"",""],["Wahashteeny","وحشتيني","Amr Diab",["DdwYMES-id8","JXAP2nChOjM"],"",""],["Makanak Fe Alby","مكانك في قلبي","Amr Diab",["X-k9_eTW7bg","IkYmoImnm9Y","LkIDXIgC3Ow"],"",""]];
+const songs=[["Ana W Enta","أنا وأنت","Amr Diab",["mMLcDLBH8Yg","MKO7XZwQiRA","fHQnszSZoXE"],"the special one","special"],["Agheeb","أغيب","Amr Diab",["PiO-Bflt7js","lRGtrP6rOmk"],"",""],["Qusad Einy","قصاد عيني","Amr Diab",["K6gFu4f-Qes","WA6pO2Z_HKY","Pyw9Ootqlwg","FirJe3W2Lf8"],"",""],["Wahashteeny","وحشتيني","Amr Diab",["DdwYMES-id8","JXAP2nChOjM"],"",""],["Makanak Fe Alby","مكانك في قلبي","Amr Diab",["X-k9_eTW7bg","IkYmoImnm9Y","LkIDXIgC3Ow"],"",""],["Heat Waves","هيت ويفز","Glass Animals",["KT7F15T9VBI","d6F4B5KxRo8","rfTgO9rpqck","mRD0-GxqHVo"],"",""]];
 $('songs').innerHTML=songs.map(([t,a,by,id,tag,cls],i)=>`<li class="fade"><button class="song ${cls}" data-i="${i}"><span class="n">${cls?'♡':i+1}</span><span><b>${t}</b><span class="ar">${a}</span> <small style="opacity:.75">· ${by}</small>${tag?`<br><span class="tag">${tag}</span>`:''}</span><span class="go">play ›</span></button></li>`).join('');
 $('eq').innerHTML=Array.from({length:14},(_,i)=>`<b style="animation-delay:-${(i*0.13)%0.9}s;animation-duration:${0.6+(i%4)*0.15}s"></b>`).join('');
 $('notes').innerHTML=['♪','♫','♥','♪','♬','♥'].map((n,i)=>`<i style="--nx:${(i%2?1:-1)*(30+i*12)}px;animation-delay:${i*0.5}s">${n}</i>`).join('');
@@ -843,7 +843,7 @@ const vIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIn
 $('vstrip').addEventListener('click',e=>{const v=e.target.closest('video');if(!v)return;vids.forEach(o=>{if(o!==v)o.muted=true});v.muted=!v.muted;if(!v.muted&&playing()){yt.pauseVideo();wantPlay=false}v.play().catch(()=>{})});
 
 /* private visit counter (numbers only) */
-const NS='https://abacus.jasoncameron.dev/hit/jxo1123-x7k2/';
+const NS='https://abacus.jasoncameron.dev/hit/jxo1123-r8dec/';
 let mine=false;try{mine=localStorage.getItem('jxo-me')==='1'}catch(e){}
 const hit=k=>{if(mine)return;try{fetch(NS+k,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}};
 {const d=new Date(Date.now()+2*3600e3).toISOString().slice(0,10).replace(/-/g,'');hit('opens');hit('d'+d)}
