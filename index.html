@@ -843,9 +843,9 @@ const vIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIn
 $('vstrip').addEventListener('click',e=>{const v=e.target.closest('video');if(!v)return;vids.forEach(o=>{if(o!==v)o.muted=true});v.muted=!v.muted;if(!v.muted&&playing()){yt.pauseVideo();wantPlay=false}v.play().catch(()=>{})});
 
 /* private visit counter (numbers only) */
-const NS='https://abacus.jasoncameron.dev/hit/jxo1123-r8dec/';
+const NS='https://abacus.jasoncameron.dev/hit/jxo1123-all8/';
 let mine=false;try{mine=localStorage.getItem('jxo-me')==='1'}catch(e){}
-const hit=k=>{if(mine)return;try{fetch(NS+k,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}};
+const hit=k=>{try{fetch(NS+k,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}};
 {const d=new Date(Date.now()+2*3600e3).toISOString().slice(0,10).replace(/-/g,'');hit('opens');hit('d'+d)}
 /* intro */
 let openOK=false;const openReady=()=>{if(openOK)return;openOK=true;intro.classList.remove('wait');$('tapme').innerHTML='tap the seal to open your letter ♡'};

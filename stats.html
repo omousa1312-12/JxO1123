@@ -19,12 +19,12 @@ tr:last-child td{border-bottom:0}.z td:last-child{color:#c9a9b1;font-weight:400}
 <p class="note" id="me"></p><button id="tog"></button>
 <script>
 {
-const G='https://abacus.jasoncameron.dev/get/jxo1123-r8dec/';
+const G='https://abacus.jasoncameron.dev/get/jxo1123-all8/';
 const get=k=>fetch(G+k).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0).catch(()=>'?');
-let mine=false;try{localStorage.setItem('jxo-me','1');mine=true}catch(e){}
+let mine=false;
 const me=document.getElementById('me'),tog=document.getElementById('tog');
-const show=()=>{let m=false;try{m=localStorage.getItem('jxo-me')==='1'}catch(e){}me.textContent=m?'Your visits from this phone are not counted.':'Your visits from this phone are being counted.';tog.textContent=m?'Count my visits again':'Stop counting my visits'};
-tog.onclick=()=>{try{localStorage.getItem('jxo-me')==='1'?localStorage.removeItem('jxo-me'):localStorage.setItem('jxo-me','1')}catch(e){}show()};show();
+const show=()=>{me.textContent='Every visit counts, yours too. Counting since Dec 8, 9:50 pm.';tog.style.display='none'};
+show();
 get('opens').then(v=>document.getElementById('o').textContent=v);
 get('letter').then(v=>document.getElementById('l').textContent=v);
 const days=[...Array(14)].map((_,i)=>new Date(Date.now()+2*3600e3-i*86400e3));
