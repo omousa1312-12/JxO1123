@@ -213,6 +213,9 @@ h2{font:400 clamp(52px,14vw,76px)/1 Allura,cursive;color:var(--wine);text-align:
 #ytbox.intro{position:fixed;z-index:91;left:50%;top:50%;width:150px;height:150px;border-radius:50%;transform:translate(-50%,-50%);opacity:.01;border:0;background:none;box-shadow:none;animation:none}
 #ytbox.intro iframe{position:absolute;left:50%;top:50%;width:320px;height:180px;transform:translate(-50%,-50%) scale(1.7)}
 #ytbox.hide{opacity:0;pointer-events:none}
+#ytbox.float{position:fixed!important;left:50%!important;top:auto!important;bottom:100px;width:300px!important;height:169px!important;transform:translateX(-50%);z-index:96;opacity:1!important;pointer-events:auto!important}
+#floatcap{display:none;position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:278px;z-index:96;background:var(--wine);color:#fff;padding:8px 16px;border-radius:30px;font-size:16px;white-space:nowrap;animation:hb 1.3s infinite}
+#floatcap.on{display:block}
 #ytbox iframe{display:block;width:100%;height:100%}
 @keyframes glow{50%{box-shadow:0 0 0 12px rgba(201,154,82,.35),0 18px 34px rgba(80,10,30,.28)}}
 #intro .env{width:min(86vw,370px);animation:none}
@@ -737,7 +740,7 @@ svg.bear{cursor:pointer}
   </div>
 </section>
 
-<div id="ytbox" class="intro"><div id="ytp"></div></div>
+<div id="floatcap">tap the video for our song ♡</div><div id="ytbox" class="intro"><div id="ytp"></div></div>
 <div id="dock" aria-label="Music player"><div class="disc"></div><div class="t"><b id="dkt">Ana W Enta</b><small id="dka">Amr Diab</small></div><button class="pp" id="dkpp" aria-label="Play or pause"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button><button id="dknx" aria-label="Next song"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 5v14l9-7zM13 5v14l9-7z"/></svg></button></div>
 <div id="note" role="dialog" aria-label="A note"><div class="card2"><h3 id="nt"></h3><p id="np"></p><small>tap anywhere to close</small></div></div>
 <div id="lb" role="dialog" aria-label="Photo"><img alt="Jenna and Omar"><p>tap anywhere to close</p></div>
@@ -766,7 +769,7 @@ lb.addEventListener('click',e=>{e.stopPropagation();lb.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 /* songs */
-const songs=[["Ana W Enta","أنا وأنت","Amr Diab",["mMLcDLBH8Yg","MKO7XZwQiRA","fHQnszSZoXE"],"the special one","special"],["Agheeb","أغيب","Amr Diab",["PiO-Bflt7js","lRGtrP6rOmk"],"",""],["Qusad Einy","قصاد عيني","Amr Diab",["K6gFu4f-Qes","WA6pO2Z_HKY","Pyw9Ootqlwg","FirJe3W2Lf8"],"",""],["Wahashteeny","وحشتيني","Amr Diab",["DdwYMES-id8","JXAP2nChOjM"],"",""],["Makanak Fe Alby","مكانك في قلبي","Amr Diab",["X-k9_eTW7bg","IkYmoImnm9Y","LkIDXIgC3Ow"],"",""],["Heat Waves","هيت ويفز","Glass Animals",["KT7F15T9VBI","d6F4B5KxRo8","rfTgO9rpqck","mRD0-GxqHVo"],"",""]];
+const songs=[["Ana W Enta","أنا وأنت","Amr Diab",["mMLcDLBH8Yg","MKO7XZwQiRA","fHQnszSZoXE"],"the special one","special"],["Agheeb","أغيب","Amr Diab",["PiO-Bflt7js","lRGtrP6rOmk"],"",""],["Qusad Einy","قصاد عيني","Amr Diab",["K6gFu4f-Qes","WA6pO2Z_HKY","Pyw9Ootqlwg","FirJe3W2Lf8"],"",""],["Wahashteeny","وحشتيني","Amr Diab",["DdwYMES-id8","JXAP2nChOjM"],"",""],["Makanak Fe Alby","مكانك في قلبي","Amr Diab",["X-k9_eTW7bg","LkIDXIgC3Ow"],"",""],["Heat Waves","هيت ويفز","Glass Animals",["KT7F15T9VBI","d6F4B5KxRo8","rfTgO9rpqck","mRD0-GxqHVo"],"",""]];
 $('songs').innerHTML=songs.map(([t,a,by,id,tag,cls],i)=>`<li class="fade"><button class="song ${cls}" data-i="${i}"><span class="n">${cls?'♡':i+1}</span><span><b>${t}</b><span class="ar">${a}</span> <small style="opacity:.75">· ${by}</small>${tag?`<br><span class="tag">${tag}</span>`:''}</span><span class="go">play ›</span></button></li>`).join('');
 $('eq').innerHTML=Array.from({length:14},(_,i)=>`<b style="animation-delay:-${(i*0.13)%0.9}s;animation-duration:${0.6+(i%4)*0.15}s"></b>`).join('');
 $('notes').innerHTML=['♪','♫','♥','♪','♬','♥'].map((n,i)=>`<i style="--nx:${(i%2?1:-1)*(30+i*12)}px;animation-delay:${i*0.5}s">${n}</i>`).join('');
@@ -791,7 +794,7 @@ let ambOn=false;const startAmb=()=>{if(ambOn||reduce)return;ambOn=true;setInterv
 /* bursts on tap */
 const burst=(x,y,n)=>{if(reduce)return;for(let i=0;i<n;i++){const p=document.createElement('span');p.className='pop';p.textContent=heartsChars[i%3];p.style.left=x+'px';p.style.top=y+'px';const a=Math.random()*Math.PI*2,d=40+Math.random()*90;p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d-30+'px');p.style.setProperty('--r',(Math.random()*90-45)+'deg');p.style.fontSize=(14+Math.random()*16)+'px';fx.appendChild(p);setTimeout(()=>p.remove(),950)}};
 const rain=n=>{if(reduce)return;for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fh';h.textContent=heartsChars[i%3];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*28)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';h.style.animationDelay=(Math.random()*1.5)+'s';fx.appendChild(h);setTimeout(()=>h.remove(),8000)}};
-document.addEventListener('pointerdown',e=>{sfx.unlock();if(typeof unmute==='function'&&wantPlay&&ready&&yt.isMuted()){unmute();dock.classList.remove('ask');$('letsplay').classList.remove('on')}if(!e.target.closest('a,button,#intro,.pol,.track img,video')){burst(e.clientX,e.clientY,7);sfx.pop()}});
+document.addEventListener('pointerdown',e=>{sfx.unlock();if(typeof unmute==='function'&&wantPlay&&ready&&yt.isMuted()){unmute();setTimeout(()=>{if(playing()&&!yt.isMuted()){dock.classList.remove('ask');$('letsplay').classList.remove('on');floatOff()}},600)}if(!e.target.closest('a,button,#intro,.pol,.track img,video')){burst(e.clientX,e.clientY,7);sfx.pop()}});
 
 /* sound effects (made live in the browser, no files) */
 const sfx=(()=>{let ctx=null,on=true;const g=()=>{if(!ctx){try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ctx&&ctx.state==='suspended')ctx.resume();return ctx};
@@ -815,14 +818,16 @@ const dock=$('dock');
 const setUI=()=>{const [t,,by,id]=songs[cur];$('dkt').textContent=t;$('dka').textContent=by;document.querySelectorAll('.song').forEach(b=>b.classList.toggle('playing',+b.dataset.i===cur));$('ytlink').href='https://www.youtube.com/watch?v='+id[0];$('ytfail').style.display='none'};
 const playing=()=>yt&&ready&&yt.getPlayerState&&yt.getPlayerState()===1;
 const play=i=>{cur=i;alt=0;setUI();dock.classList.add('on');wantPlay=true;if(ready){unmute();yt.loadVideoById(vid());yt.playVideo()}checkLater()};
-const ask=txt=>{$('letsplay').textContent=txt;$('letsplay').classList.add('on');dock.classList.add('ask')};
+const floatOn=()=>{if(!intro.classList.contains('open'))return;ybox.classList.remove('hide','intro');ybox.classList.add('float');$('floatcap').classList.add('on')};
+const floatOff=()=>{if(!ybox.classList.contains('float'))return;ybox.classList.remove('float');$('floatcap').classList.remove('on');place()};
+const ask=txt=>{$('letsplay').textContent=txt;$('letsplay').classList.add('on');dock.classList.add('ask');floatOn()};
 const checkLater=()=>setTimeout(()=>{if(!wantPlay||!ready)return;if(playing()){if(yt.isMuted())ask('tap for sound');return}
   try{yt.mute();yt.playVideo()}catch(e){}
   setTimeout(()=>{if(!wantPlay)return;if(playing()&&yt.isMuted())ask('tap for sound');else if(!playing())ask('play our song')},1400)},1800);
 const unmute=()=>{if(ready&&yt.isMuted()){yt.unMute();yt.setVolume(100)}};
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{videoId:songs[0][3][0],width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
   onReady:()=>{ready=true;yt.setVolume(100);openReady();if(wantPlay){yt.loadVideoById(vid());yt.playVideo();checkLater()}},
-  onStateChange:e=>{const p=e.data===1;if(p)skips=0;if((p||e.data===3)&&!intro.classList.contains('open'))open(true);dock.classList.toggle('playing',p);$('dkpp').innerHTML=p?'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';if(p&&!yt.isMuted()){dock.classList.remove('ask');$('letsplay').classList.remove('on')}if(e.data===0)play((cur+1)%songs.length)},
+  onStateChange:e=>{const p=e.data===1;if(p)skips=0;if((p||e.data===3)&&!intro.classList.contains('open'))open(true);dock.classList.toggle('playing',p);$('dkpp').innerHTML=p?'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';if(p&&!yt.isMuted()){dock.classList.remove('ask');$('letsplay').classList.remove('on');floatOff()}if(e.data===0)play((cur+1)%songs.length)},
   onError:()=>{if(alt<songs[cur][3].length-1){alt++;if(wantPlay){yt.loadVideoById(vid());yt.playVideo()}else yt.cueVideoById(vid())}else if(skips<songs.length&&wantPlay){skips++;play((cur+1)%songs.length)}else{$('ytfail').style.display='block';$('tapme').textContent='tap the envelope to open ♡'}}}})};
 {const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}
 document.getElementById('songs').addEventListener('click',e=>{const b=e.target.closest('.song');if(b){sfx.pop();play(+b.dataset.i)}});
